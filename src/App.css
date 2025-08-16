@@ -1,0 +1,84 @@
+.game{
+  text-align: center;
+  max-width: 300px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.status{
+  display: flex;
+  justify-content: space-between;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+.board{
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  justify-content: center;
+}
+.box{
+  height: 100px;
+  width: 100px;
+  border: 2px solid gainsboro;
+  font-size: 36px;
+  cursor: pointer;
+  transition: backgroundcolor 0.3s ease-in-out;
+}
+.box:hover{
+  background-color: antiquewhite;
+}
+.reset{
+  background-color: chocolate;
+  font-size: 16px;
+}
+.results-container{
+  width: 500px;
+  height: auto;
+  max-height: 600px;
+  overflow-y: scroll;
+  padding: 2px;
+  text-align: left;
+  border: 1px solid black;
+}
+
+.result-item{
+  display: block;
+  padding: 5px;
+}
+
+.result-item:hover{
+  background-color: beige;
+  cursor: pointer;
+}
+
+
+
+.InfintePage{
+  display: flex;
+  flex-direction: column;
+}
+
+.InfiniteComponent{
+  border: 1px solid green;
+  margin: 10px;
+  padding: 10px;
+}
+
+.MainApp{
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.Heading{
+  color: orange;
+}
+
+.Job-Item{
+  height: 45px;
+  border: 1px solid black;
+  margin-bottom: 5px;
+  text-align: center;
+  align-content: center;
+}
