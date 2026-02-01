@@ -1,7 +1,8 @@
 import '../App.css'
 import useTicTacToe from "../hooks/use-tic-tac-toe"
+import AutoCompleteSearch from './AutoCompleteSearch';
 
-function TicTacToe() {
+const TicTacToe = () => {
   
   const {board, handleClick, resetGame, getStatusMessage} = useTicTacToe();
   return (

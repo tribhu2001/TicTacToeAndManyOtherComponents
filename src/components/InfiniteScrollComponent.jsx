@@ -15,6 +15,14 @@ const InfiniteScroll = () => {
         fetchMoreData();
     }, [loading])
 
+    useEffect(()=>{
+        window.addEventListener("scroll", debounce(handleScroll, 500));
+        return ()=>{
+            window.removeEventListener("scroll", debounce(handleScroll, 500));
+
+        }
+    },[])
+
     const handleScroll = () => {
         if (document.body.scrollHeight - 300 < window.scrollY + window.innerHeight) {
             setLoading(true);

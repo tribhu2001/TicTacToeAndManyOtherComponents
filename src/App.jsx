@@ -11,22 +11,23 @@ import CountdownProgressBar from "./components/ProgressBar"
 import Spinner from "./components/Spinner"
 import InfiniteScroll from "./components/InfiniteScrollComponent"
 import NestedComponent from "./components/NestedComponent"
-
 import newData from "./components/TreeData"
 function App() {
 
-  //return <TicTacToe/>
-  //return <RobotGame/>
+  // return <TicTacToe/>
+  // return <RobotGame/>
   // return <ChipsInput/>
-  // return <AutoCompleteSearch/>
-  // return <InfiniteScrollComponent/>
+  return <AutoCompleteSearch/>
+  // return <InfiniteScroll/>
   // return <UseMemoHook/>
   // return <JobBoard/>
   // return <Ey/>
   // return <CountdownProgressBar />
-  //return <InfiniteScroll/>
+  // return <InfiniteScroll/>
   // return <Spinner/>
-  return <NestedComponent data={newData}/>
+  // return <NestedComponent data={newData}/>
+  // return <Eventpropogation/>
+  // return <Home/>
 }
 
 export default App

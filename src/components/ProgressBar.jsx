@@ -25,12 +25,14 @@ const CountdownProgressBar = () => {
         backgroundColor: '#e0e0de',
         borderRadius: '5px',
       }}>
+        <span style={{position: 'absolute', zIndex: '2', justifyContent: 'center', width: 'inherit', display: 'flex'}}>{progressBarWidth/10}</span>
         <div style={{
           transform: `ScaleX(${progressBarWidth/100})`,
           transformOrigin: 'left',
           height: '100%',
           backgroundColor: 'dodgerblue',
           borderRadius: 'inherit',
+          overflow: 'none'
         }}></div>
       </div>
     </div>

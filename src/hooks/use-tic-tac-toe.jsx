@@ -59,7 +59,7 @@ const useTicTacToe = () =>{
         return `Player ${isXNext ? "X" : "O"} turn`;
     };
 
-    return {board, winningPatterns, calculateWinner, handleClick, resetGame, getStatusMessage};
+    return {board, handleClick, resetGame, getStatusMessage};
 }
 
 export default useTicTacToe;

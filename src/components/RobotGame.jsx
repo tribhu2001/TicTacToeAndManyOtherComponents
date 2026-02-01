@@ -54,7 +54,7 @@ const RobotGame = () => {
   return (
     <div className="p-4">
       <h1 className="text-2xl font-bold mb-4">Robot Game</h1>
-      <div className="grid grid-cols-5 gap-2">
+      <div className="grid grid-cols-5 gap-2" style={{display: 'grid', gridTemplateColumns: 'repeat(5,1fr)'}}>
         {board.map((row, rIdx) =>
           row.map((cell, cIdx) => {
             const playerOnTile = players.find(p => p.row === rIdx && p.col === cIdx);

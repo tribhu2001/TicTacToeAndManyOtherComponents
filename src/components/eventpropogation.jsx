@@ -1,30 +1,26 @@
-import React from 'react'
+import React from 'react';
 
 const Eventpropogation = () => {
+    const handleDivClick = () => alert("Clicked on DIV");
+    const handleFormClick = (e) => {
+        e.stopPropagation(); // optional, if you want to stop bubbling
+        alert("Clicked on form");
+    };
+    const handleButtonClick = () => {
+        alert("Clicked on button");
+    };
 
-    const div1 = document.querySelector("div");
-    const form1 = document.querySelector("form");
-    const button1 = document.querySelector("button");
-    div1.addEventListener("click", function () {
-        alert("Clicked on DIV")
-    })
-    form1.addEventListener("click", function () {
-        alert("Clicked on form")
-    })
-    button1.addEventListener("click", function () {
-        alert("Clicked on button")
-    })
     return (
-        <div>
+        <div onClick={handleDivClick}>
             DIV
-            <form>
+            <form onClick={handleFormClick}>
                 Form
-                <button>
+                <button type="button" onClick={handleButtonClick}>
                     Button
                 </button>
             </form>
         </div>
-    )
-}
+    );
+};
 
-export default Eventpropogation
+export default Eventpropogation;
