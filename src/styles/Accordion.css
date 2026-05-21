@@ -1,0 +1,23 @@
+.Accordion{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.AccordionItem{
+    background-color: gray;
+    width: 300px;
+    text-align: left;
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.AccordionItemContent{
+    background-color: lightgray;
+    width: 300px;
+    padding: 5px;
+}

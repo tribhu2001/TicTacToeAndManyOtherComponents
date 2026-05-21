@@ -20,7 +20,7 @@ export default function ChipsInput() {
         setItemsList(newItems);
     }
     return (
-        <div className="App" style={{ display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div className="App" style={{ display: "flex", flexDirection: "column", alignItems: "left" }}>
             <h1>Chips Input</h1>
             <input
                 type="text"
@@ -28,12 +28,14 @@ export default function ChipsInput() {
                 onChange={(e) => setInputText(e.target.value)}
                 onKeyDown={(e) => handleKeyDown(e)}
             />
+            <div style={{display: 'flex', flexDirection: 'row', overflow: 'auto', flexWrap: 'wrap'}}>
             {itemsList.map((item, index) => {
-                return <div style={{width: '300px', backgroundColor: 'aqua', margin: '1px', borderRadius: '5px', fontSize: '16px', padding: '5px'}}>
+                return <span style={{margin: '10px', width: 'auto', minWidth: '100px', backgroundColor: 'aqua', margin: '1px', borderRadius: '5px', fontSize: '16px', padding: '5px', display: 'flex', alignItems: 'center', justifyContent: 'space-between'}}>
                     <span>{item}</span>
                     <button onClick={() => handleDeleteChip(index)} style={{background: 'none', border: 'none', float: 'right', cursor: 'pointer'}}>X</button>
-                </div>;
+                </span>;
             })}
+            </div>
         </div>
     );
 }

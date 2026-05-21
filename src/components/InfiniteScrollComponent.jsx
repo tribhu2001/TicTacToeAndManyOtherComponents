@@ -1,59 +1,59 @@
-import React, { useEffect, useState } from 'react'
+import React, { useEffect, useState, useRef } from "react";
 
-const InfiniteScroll = () => {
-    const [data, setData] = useState(new Array(20).fill(null));
-    const [loading, setLoading] = useState(false);
+const InfiniteScrollComponent = () => {
+  const [data, setData] = useState(new Array(20).fill(null));
+  const [isLoading, setIsLoading] = useState(false);
+  const loadingRef = useRef(false);
 
-
-    const fetchMoreData = () => {
-        let newData = Array(15).fill(null);
-        setData([...data, ...newData]);
-        setLoading(false);
+  function fetchMoreData() {
+    if (loadingRef.current) return;
+    if (
+      document.documentElement.scrollHeight - 200 <
+      window.scrollY + window.innerHeight
+    ) {
+      loadingRef.current = true;
+      setIsLoading(true);
+      setTimeout(() => {
+        const newData = new Array(15).fill(null);
+        setData((prev) => [...prev, ...newData]);
+        loadingRef.current = false;
+        setIsLoading(false);
+      }, 1500);
     }
+  }
 
-    useEffect(() => {
-        fetchMoreData();
-    }, [loading])
-
-    useEffect(()=>{
-        window.addEventListener("scroll", debounce(handleScroll, 500));
-        return ()=>{
-            window.removeEventListener("scroll", debounce(handleScroll, 500));
-
-        }
-    },[])
-
-    const handleScroll = () => {
-        if (document.body.scrollHeight - 300 < window.scrollY + window.innerHeight) {
-            setLoading(true);
-        }
+  let throttledFetch = (cb, delay)=>{
+    let prev = 0;
+    return function(...args){
+      let curr = Date.now();
+      if(curr-prev>delay){
+        cb.apply(this, args);
+      }
     }
+  }
 
-    const debounce = (cb, delay) => {
-        let timer;
-        return function (...args) {
-            if (timer) {
-                clearTimeout(timer);
-            }
-            timer = setTimeout(() => {
-                cb(...args);
-            }, delay)
-        }
+  useEffect(() => {
+    window.addEventListener("scroll", throttledFetch(fetchMoreData, 200));
+    return () => {
+      window.removeEventListener("scroll", throttledFetch(fetchMoreData, 200));
+    };
+  }, []);
 
-    }
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "20px",
+      }}
+    >
+      {data.map((_, idx) => (
+        <div key={idx}>This is component {idx + 1}</div>
+      ))}
+      {isLoading && <p>Loading...</p>}
+    </div>
+  );
+};
 
-    window.addEventListener("scroll", debounce(handleScroll, 500));
-
-    return (
-        <>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '30px', alignItems: 'center' }}>
-                {data.map((_, idx) => {
-                    return <div>{"This is component " + (idx + 1)}</div>
-                })}
-                {loading && <div>Loading Content...</div>}
-            </div>
-        </>
-    )
-}
-
-export default InfiniteScroll
+export default InfiniteScrollComponent;

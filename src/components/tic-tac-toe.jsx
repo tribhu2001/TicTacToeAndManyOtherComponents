@@ -1,6 +1,5 @@
 import '../App.css'
-import useTicTacToe from "../hooks/use-tic-tac-toe"
-import AutoCompleteSearch from './AutoCompleteSearch';
+import useTicTacToe from "../hooks/use-tic-tac-toe";
 
 const TicTacToe = () => {
   

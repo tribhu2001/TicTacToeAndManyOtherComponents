@@ -16,16 +16,12 @@ const JobBoard = () => {
             res.push(jobIdDataJson)
         }
         console.log(res);
-        setDataList([...dataList,...res]);
-        setStart(start+6);
+        setDataList(prev => [...prev,...res]);
+        setStart(prev => prev+6);
     }
 
     useEffect(()=>{
         fetchData();
-
-        return ()=>{
-            setDataList([]);
-        }
     },[])
     return (
         <div className='MainApp'>

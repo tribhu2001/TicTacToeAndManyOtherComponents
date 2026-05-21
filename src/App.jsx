@@ -9,16 +9,18 @@ import UseMemoHook from "./components/UseMemoHook"
 import JobBoard from "./components/JobBoard"
 import CountdownProgressBar from "./components/ProgressBar"
 import Spinner from "./components/Spinner"
-import InfiniteScroll from "./components/InfiniteScrollComponent"
+import InfiniteScrollComponent from "./components/InfiniteScrollComponent"
 import NestedComponent from "./components/NestedComponent"
 import newData from "./components/TreeData"
+import InfiniteScroll from "./components/InfiniteScroll"
+import Accordion from "./components/Accordion"
 function App() {
 
   // return <TicTacToe/>
   // return <RobotGame/>
   // return <ChipsInput/>
-  return <AutoCompleteSearch/>
-  // return <InfiniteScroll/>
+  // return <AutoCompleteSearch/>
+  // return <InfiniteScrollComponent/>
   // return <UseMemoHook/>
   // return <JobBoard/>
   // return <Ey/>
@@ -28,6 +30,7 @@ function App() {
   // return <NestedComponent data={newData}/>
   // return <Eventpropogation/>
   // return <Home/>
+  return <Accordion/>
 }
 
-export default App
+ export default App

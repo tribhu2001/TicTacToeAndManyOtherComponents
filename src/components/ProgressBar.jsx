@@ -1,42 +1,29 @@
 import React, { useState, useEffect } from 'react';
 
 const CountdownProgressBar = () => {
-  const [progress, setProgress] = useState(10); // Initial value of 10
+    const [count, setCount] = useState(10);
+    useEffect(()=>{
+        const timer = setInterval(()=>{
+            if(count>0){
+                setCount(prev=>prev-1);
+            }
+            else{
+                setCount(10);
+            }
+        }, 1000)
 
-  useEffect(() => {
-    if (progress > 0) {
-      const timer = setInterval(() => {
-        setProgress((prevProgress) => prevProgress - 1);
-      }, 1000); // Decrement every 1 second
-
-      return () => clearInterval(timer); // Cleanup on unmount or re-render
-    }
-  }, [progress]); // Re-run effect if progress changes
-
-  // Calculate percentage for styling
-  const progressBarWidth = (progress / 10) * 100;
-
-  return (
-    <div>
-      <h2>Countdown Progress: {progress}</h2>
-      <div style={{
-        width: '200px',
-        height: '20px',
-        backgroundColor: '#e0e0de',
-        borderRadius: '5px',
-      }}>
-        <span style={{position: 'absolute', zIndex: '2', justifyContent: 'center', width: 'inherit', display: 'flex'}}>{progressBarWidth/10}</span>
-        <div style={{
-          transform: `ScaleX(${progressBarWidth/100})`,
-          transformOrigin: 'left',
-          height: '100%',
-          backgroundColor: 'dodgerblue',
-          borderRadius: 'inherit',
-          overflow: 'none'
-        }}></div>
-      </div>
-    </div>
-  );
+        return ()=>{clearInterval(timer)};
+    }, [count])
+    return(
+        <div style={{display: 'flex', width: '400px', height: '20px', justifyContent: 'center', alignItems: 'center', justifySelf: 'center', backgroundColor
+        : 'grey', border: '1px solid grey', borderRadius: '10px', overflow: 'hidden'}}>
+            <span style={{position: 'absolute', zIndex: '2'}}>
+                {(count*10)+'%'}
+            </span>
+            <div style={{transform: `ScaleX(${count/10})`, transformOrigin: 'left',width: '100%', height: '100%', backgroundColor: 'green'}}/>
+        </div>
+    )
+  
 };
 
 export default CountdownProgressBar;
